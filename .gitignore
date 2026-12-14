@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+EduBot/venv/
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+EduBot/.env
+EduBot/.env.*
+!EduBot/.env.example
+
+# SQLite databases, ChromaDB & uploaded documents
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+EduBot/database/chroma_db/
+EduBot/documents/*
+!EduBot/documents/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
