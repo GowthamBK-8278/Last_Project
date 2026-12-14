@@ -2,11 +2,13 @@ import logging
 import os
 import time
 
+from dotenv import dotenv_values
+from flask import current_app, has_app_context
 from google import genai
 from google.genai import types
 
 from backend.ai.rag_service import retrieve_relevant_chunks
-from database.db import get_db
+from database.db import BASE_DIR, get_db
 
 logger = logging.getLogger(__name__)
 
@@ -191,6 +193,10 @@ def _format_rag_context(chunks: list[dict]) -> str:
 def answer_student_question(question: str, history: list[dict] | None = None) -> dict:
     """Classify question, gather verified DB + RAG context, and query Gemini."""
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    is_testing = has_app_context() and bool(current_app.config.get("TESTING"))
+    if not api_key and not is_testing:
+        env_values = dotenv_values(BASE_DIR / ".env")
+        api_key = str(env_values.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
         raise AIServiceUnavailableError(
             "AI Assistant is not configured yet. Please set GEMINI_API_KEY in the server .env file."
