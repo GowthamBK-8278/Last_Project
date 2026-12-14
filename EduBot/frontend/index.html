@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBot | AI College Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EduBot</h2>
+                <span>College AI Assistant</span>
+            </div>
+        </div>
+
+        <button class="new-chat" id="newChatBtn">
+            <span>＋</span> New Conversation
+        </button>
+
+        <div class="nav-section">
+            <p class="nav-heading">Workspace</p>
+
+            <button class="nav-item active" data-view="chat">
+                <span class="nav-icon">◈</span> AI Assistant
+            </button>
+            <button class="nav-item" data-view="college">
+                <span class="nav-icon">▤</span> College Information
+            </button>
+            <button class="nav-item" data-view="courses">
+                <span class="nav-icon">▣</span> Courses &amp; Departments
+            </button>
+            <button class="nav-item" data-view="exams">
+                <span class="nav-icon">◷</span> Exam Timetable
+            </button>
+            <button class="nav-item" data-view="fees">
+                <span class="nav-icon">₹</span> Fee Structure
+            </button>
+            <button class="nav-item" data-view="events">
+                <span class="nav-icon">✧</span> College Events
+            </button>
+            <button class="nav-item" data-view="profile">
+                <span class="nav-icon">👤</span> Student Profile
+            </button>
+
+            <p class="nav-heading">Recent Conversations</p>
+            <div class="history-list" id="conversationHistory">
+                <div style="font-size: 12px; color: var(--muted); padding: 6px 10px;">No saved chats yet</div>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">S</div>
+                <div class="user-profile-meta">
+                    <strong id="userName">Student</strong>
+                    <span id="userRoleLabel">Student Account</span>
+                </div>
+            </div>
+            <a href="/admin" id="adminLinkBtn" class="btn btn-secondary btn-sm btn-block hidden" style="margin-bottom: 8px;">
+                Admin Dashboard
+            </a>
+            <button id="logoutButton" class="btn btn-danger btn-sm btn-block">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+                <div>
+                    <span class="breadcrumb">Workspace / </span>
+                    <strong id="topbarTitle">AI Assistant</strong>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn btn-secondary btn-sm hidden" id="clearChatBtn">Clear Chat</button>
+                <div class="status">
+                    <span class="status-dot"></span> Gemini RAG Online
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat View -->
+        <div class="chat-view" id="chatView">
+            <section class="chat-area" id="chatArea">
+                <div class="welcome-section" id="welcomeSection">
+                    <div class="bot-logo">✦</div>
+                    <span class="welcome-label">YOUR SMART COLLEGE COMPANION</span>
+
+                    <h1>
+                        Hello, <span id="welcomeUserName">Student</span>!<br>
+                        <span>How can I help you today?</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        I'm EduBot, your AI-powered college assistant. Ask me anything about
+                        admissions, courses, departments, fees, exam schedules, or campus events.
+                    </p>
+
+                    <div class="suggestions">
+                        <button class="suggestion-card" data-question="What courses are available in my college?">
+                            <span class="suggestion-icon">📚</span>
+                            <strong>Courses &amp; Programs</strong>
+                            <small>Explore courses and departments</small>
+                        </button>
+                        <button class="suggestion-card" data-question="What is the admission procedure and required documents?">
+                            <span class="suggestion-icon">🎓</span>
+                            <strong>Admissions</strong>
+                            <small>Eligibility and required documents</small>
+                        </button>
+                        <button class="suggestion-card" data-question="What are the tuition fees for available courses?">
+                            <span class="suggestion-icon">💳</span>
+                            <strong>Fee Structure</strong>
+                            <small>Tuition and additional fee details</small>
+                        </button>
+                        <button class="suggestion-card" data-question="When are the upcoming examinations and events?">
+                            <span class="suggestion-icon">📅</span>
+                            <strong>Exams &amp; Events</strong>
+                            <small>Timetables and upcoming campus events</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messages"></div>
+            </section>
+
+            <footer class="chat-footer">
+                <div class="input-container">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Ask EduBot anything about your college..."
+                        autocomplete="off"
+                    >
+                    <button id="sendButton" aria-label="Send message">➤</button>
+                </div>
+
+                <p class="disclaimer">
+                    EduBot answers using verified college records and uploaded documents. Verify critical deadlines with college administration.
+                </p>
+            </footer>
+        </div>
+
+        <!-- Dynamic Content View (College Info, Courses, Exams, Fees, Events, Profile) -->
+        <section class="workspace-section hidden" id="dynamicView"></section>
+    </main>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

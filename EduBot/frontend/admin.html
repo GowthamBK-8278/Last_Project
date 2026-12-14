@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBot | Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Admin Sidebar -->
+    <aside class="sidebar sidebar-navy" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EduBot</h2>
+                <span>Admin Management</span>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">Overview</p>
+            <button class="nav-item active" data-section="overview">
+                <span class="nav-icon">◈</span> Dashboard
+            </button>
+            <button class="nav-item" data-section="profile">
+                <span class="nav-icon">🏛</span> College Profile
+            </button>
+
+            <p class="nav-heading">Academics &amp; Campus</p>
+            <button class="nav-item" data-section="departments">
+                <span class="nav-icon">▤</span> Departments
+            </button>
+            <button class="nav-item" data-section="courses">
+                <span class="nav-icon">▣</span> Courses
+            </button>
+            <button class="nav-item" data-section="faculty">
+                <span class="nav-icon">👩🏻‍🏫</span> Faculty
+            </button>
+            <button class="nav-item" data-section="fees">
+                <span class="nav-icon">₹</span> Fee Structure
+            </button>
+            <button class="nav-item" data-section="exams">
+                <span class="nav-icon">◷</span> Examinations
+            </button>
+            <button class="nav-item" data-section="events">
+                <span class="nav-icon">✧</span> College Events
+            </button>
+
+            <p class="nav-heading">Users &amp; AI Knowledge</p>
+            <button class="nav-item" data-section="students">
+                <span class="nav-icon">👥</span> Students
+            </button>
+            <button class="nav-item" data-section="documents">
+                <span class="nav-icon">📄</span> RAG Documents
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="avatar" id="adminAvatar">A</div>
+                <div class="user-profile-meta">
+                    <strong id="adminName">Administrator</strong>
+                    <span id="adminEmail">Admin Account</span>
+                </div>
+            </div>
+            <a href="/" class="btn btn-secondary btn-sm btn-block" style="margin-bottom: 8px;">
+                Open AI Chatbot
+            </a>
+            <button id="logoutBtn" class="btn btn-danger btn-sm btn-block">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+                <div>
+                    <span class="breadcrumb">Admin / </span>
+                    <strong id="topbarTitle">Dashboard</strong>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <div class="status">
+                    <span class="status-dot"></span> Admin Session Active
+                </div>
+            </div>
+        </header>
+
+        <section class="workspace-section" id="adminWorkspace">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading admin workspace...</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <h2 id="modalTitle">Modal</h2>
+            <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
