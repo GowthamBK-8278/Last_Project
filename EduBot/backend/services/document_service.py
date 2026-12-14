@@ -28,7 +28,12 @@ DOCUMENT_CATEGORIES = [
 
 def get_upload_dir() -> Path:
     """Resolve the secure document upload directory."""
-    configured = os.getenv("UPLOAD_DIR", "documents")
+    configured = (os.getenv("UPLOAD_FOLDER") or os.getenv("UPLOAD_DIR") or "").strip()
+    if not configured:
+        if os.getenv("RENDER", "").lower() == "true" and Path("/var/data").exists():
+            configured = "/var/data/documents"
+        else:
+            configured = "documents"
     path = Path(configured)
     if not path.is_absolute():
         path = BASE_DIR / path

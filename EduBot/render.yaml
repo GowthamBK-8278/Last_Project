@@ -3,8 +3,8 @@ services:
     name: edubot-college-assistant
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT backend.app:app
-    healthCheckPath: /api/health
+    startCommand: gunicorn --preload --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT backend.app:app
+    healthCheckPath: /health
     disk:
       name: edubot-data
       mountPath: /var/data
@@ -20,7 +20,7 @@ services:
         value: gemini-2.5-flash
       - key: DATABASE_PATH
         value: /var/data/edubot.db
-      - key: UPLOAD_DIR
+      - key: UPLOAD_FOLDER
         value: /var/data/documents
-      - key: CHROMA_DIR
+      - key: CHROMA_PERSIST_DIRECTORY
         value: /var/data/chroma_db

@@ -16,7 +16,7 @@ from backend.routes.auth import auth
 from backend.routes.chat import chat
 from backend.routes.college import college
 from backend.services.security import get_authenticated_user, validate_csrf_request
-from database.db import init_db
+from database.db import get_db, init_db
 
 load_dotenv(BASE_DIR / ".env")
 
@@ -68,9 +68,17 @@ def create_app() -> Flask:
     application.register_blueprint(admin)
     application.register_blueprint(chat)
 
+    @application.route("/health", methods=["GET"])
     @application.route("/api/health", methods=["GET"])
     def health():
-        return jsonify({"success": True, "status": "ok"})
+        connection = get_db()
+        try:
+            connection.execute("SELECT 1").fetchone()
+            return jsonify({"success": True, "status": "ok", "database": "connected"})
+        except Exception:
+            return jsonify({"success": False, "status": "error"}), 503
+        finally:
+            connection.close()
 
     @application.route("/")
     def home():
@@ -124,7 +132,7 @@ app = create_app()
 
 if __name__ == "__main__":
     app.run(
-        host=os.getenv("HOST", "127.0.0.1"),
+        host=os.getenv("HOST", "0.0.0.0"),
         port=int(os.getenv("PORT", "5000")),
         debug=os.getenv("FLASK_DEBUG", "false").lower() == "true",
     )

@@ -11,7 +11,14 @@ _CHROMA_CLIENTS: dict[str, object] = {}
 
 def get_chroma_dir() -> Path:
     """Resolve the ChromaDB persistence directory."""
-    configured = os.getenv("CHROMA_DIR", "database/chroma_db")
+    configured = (
+        os.getenv("CHROMA_PERSIST_DIRECTORY") or os.getenv("CHROMA_DIR") or ""
+    ).strip()
+    if not configured:
+        if os.getenv("RENDER", "").lower() == "true" and Path("/var/data").exists():
+            configured = "/var/data/chroma_db"
+        else:
+            configured = "database/chroma_db"
     path = Path(configured)
     if not path.is_absolute():
         path = BASE_DIR / path

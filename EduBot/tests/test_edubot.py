@@ -21,8 +21,8 @@ def isolated_app(tmp_path, monkeypatch):
     monkeypatch.setenv("SECRET_KEY", "test_secret_key_for_pytest_suite_12345")
     monkeypatch.setenv("COOKIE_SECURE", "false")
     monkeypatch.setenv("DATABASE_PATH", str(db_path))
-    monkeypatch.setenv("UPLOAD_DIR", str(upload_dir))
-    monkeypatch.setenv("CHROMA_DIR", str(chroma_dir))
+    monkeypatch.setenv("UPLOAD_FOLDER", str(upload_dir))
+    monkeypatch.setenv("CHROMA_PERSIST_DIRECTORY", str(chroma_dir))
     monkeypatch.setenv("GEMINI_API_KEY", "")
 
     rag_service._CHROMA_CLIENTS.clear()
@@ -93,9 +93,11 @@ def login_admin(client):
 
 
 def test_health_and_csrf_protection(client):
-    health = client.get("/api/health")
-    assert health.status_code == 200
-    assert health.get_json()["status"] == "ok"
+    for endpoint in ("/health", "/api/health"):
+        health = client.get(endpoint)
+        assert health.status_code == 200
+        assert health.get_json()["status"] == "ok"
+        assert health.get_json()["database"] == "connected"
 
     # Missing CSRF token on state-changing endpoint must fail with 403
     res = client.post("/api/register", json={"name": "Bob", "email": "bob@test.com", "password": "Password123"})

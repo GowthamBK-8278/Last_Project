@@ -7,7 +7,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 def get_db_path() -> Path:
     """Resolve the SQLite database path from environment or default location."""
-    configured = os.getenv("DATABASE_PATH", "database/edubot.db")
+    configured = os.getenv("DATABASE_PATH", "").strip()
+    if not configured:
+        if os.getenv("RENDER", "").lower() == "true" and Path("/var/data").exists():
+            configured = "/var/data/edubot.db"
+        else:
+            configured = "database/edubot.db"
     path = Path(configured)
     if not path.is_absolute():
         path = BASE_DIR / path
@@ -48,6 +53,8 @@ def init_db() -> None:
     connection = get_db()
 
     try:
+        connection.execute("PRAGMA journal_mode = WAL")
+        connection.execute("PRAGMA synchronous = NORMAL")
         # 1. Users
         connection.execute("""
             CREATE TABLE IF NOT EXISTS users (

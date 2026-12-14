@@ -25,8 +25,8 @@ EduBot is a full-stack Flask + SQLite + ChromaDB + Google Gemini web application
    GEMINI_API_KEY=<your-google-gemini-api-key>
    GEMINI_MODEL=gemini-2.5-flash
    DATABASE_PATH=database/edubot.db
-   UPLOAD_DIR=documents
-   CHROMA_DIR=database/chroma_db
+   UPLOAD_FOLDER=documents
+   CHROMA_PERSIST_DIRECTORY=database/chroma_db
    MAX_UPLOAD_MB=10
    ```
 
@@ -49,18 +49,27 @@ pytest -v
 
 ## Production Deployment
 
-Ephemeral container filesystems wipe local SQLite databases and uploaded files on restart. Always mount persistent disk storage and point `DATABASE_PATH`, `UPLOAD_DIR`, and `CHROMA_DIR` to the mounted volume (see `render.yaml` and `Dockerfile`).
+Ephemeral container filesystems wipe local SQLite databases and uploaded files on restart. Always mount persistent disk storage at `/var/data` (on Render) and set:
+
+- `DATABASE_PATH=/var/data/edubot.db`
+- `UPLOAD_FOLDER=/var/data/documents`
+- `CHROMA_PERSIST_DIRECTORY=/var/data/chroma_db`
+- `COOKIE_SECURE=true`
+- `SECRET_KEY=<random-secret>`
+- `GEMINI_API_KEY=<your-gemini-key>`
+
+Health check endpoint: `GET /health` (and `GET /api/health`).
 
 - **Windows Production (Waitress)**:
   ```powershell
   python -m backend.wsgi
   ```
-- **Linux Production (Gunicorn)**:
+- **Render / Linux Production (Gunicorn)**:
   ```bash
-  gunicorn --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:8000 backend.app:app
+  gunicorn --preload --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT backend.app:app
   ```
 - **Docker**:
   ```bash
   docker build -t edubot .
-  docker run -p 8000:8000 -v edubot_data:/data -e SECRET_KEY="..." -e GEMINI_API_KEY="..." edubot
+  docker run -p 8000:8000 -v edubot_data:/var/data -e SECRET_KEY="..." -e GEMINI_API_KEY="..." edubot
   ```
