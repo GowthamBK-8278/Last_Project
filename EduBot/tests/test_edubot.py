@@ -470,6 +470,52 @@ def test_rag_document_upload_retrieval_and_deletion(client, tmp_path):
     pdf_hits = rag_service.retrieve_relevant_chunks("When is the merit scholarship deadline?", top_k=3)
     assert any(h["filename"] == "scholarship.pdf" for h in pdf_hits)
 
+    # 3c. CSV dataset upload + summary & row indexing, plus empty-row CSV rejection
+    empty_csv = b"student_id,age,preferred_stream\n,,\n,,\n"
+    up_empty_csv = client.post(
+        "/api/admin/documents",
+        data={
+            "title": "Empty Admission CSV",
+            "category": "Admissions",
+            "file": (io.BytesIO(empty_csv), "empty_admissions.csv"),
+        },
+        content_type="multipart/form-data",
+        headers={"X-CSRF-Token": admin_csrf},
+    )
+    assert up_empty_csv.status_code == 400
+
+    csv_bytes = (
+        b"student_id,preferred_stream,entrance_exam,entrance_score,board_percentage\n"
+        b"S001,Computer Science,JEE,94,91.5\n"
+        b"S002,AI and Data Science,JEE,96,93.0\n"
+    )
+    up_csv = client.post(
+        "/api/admin/documents",
+        data={
+            "title": "College Admission Dataset",
+            "category": "Admissions",
+            "file": (io.BytesIO(csv_bytes), "college_admission.csv"),
+        },
+        content_type="multipart/form-data",
+        headers={"X-CSRF-Token": admin_csrf},
+    )
+    assert up_csv.status_code == 201
+    csv_doc_id = up_csv.get_json()["document"]["id"]
+    csv_hits = rag_service.retrieve_relevant_chunks("What is the average entrance_score for AI and Data Science?", top_k=3)
+    assert any(h["filename"] == "college_admission.csv" for h in csv_hits)
+
+    # Verify structured SQL dataset analytics & matching row context
+    from backend.services.dataset_service import query_datasets_context
+    ds_text, ds_sources = query_datasets_context("What is the average entrance_score for AI and Data Science?")
+    assert "Dataset Summary: 2 records" in ds_text
+    assert "avg_entrance_score=96.00" in ds_text
+    assert any(s["filename"] == "college_admission.csv" for s in ds_sources)
+
+    # Deleting CSV document removes structured dataset rows too via cascade
+    assert client.delete(f"/api/admin/documents/{csv_doc_id}", headers={"X-CSRF-Token": admin_csrf}).status_code == 200
+    ds_text_after, _ = query_datasets_context("AI and Data Science")
+    assert ds_text_after == ""
+
     # 4. Invalid/empty upload rejection
     bad_ext = client.post(
         "/api/admin/documents",

@@ -1432,8 +1432,8 @@ async function renderDocuments(query = "", categoryFilter = "") {
     workspace.innerHTML = `
         <div class="section-header">
             <div>
-                <h1>Document Management (RAG)</h1>
-                <p>Upload PDF, DOCX, or TXT college documents to ground EduBot's AI answers with citations.</p>
+                <h1>Document &amp; Dataset Management (RAG)</h1>
+                <p>Upload PDF, DOCX, TXT, or CSV college documents/datasets to ground EduBot's AI answers with citations.</p>
             </div>
         </div>
 
@@ -1451,8 +1451,8 @@ async function renderDocuments(query = "", categoryFilter = "") {
                     </select>
                 </div>
                 <div class="form-group full-width">
-                    <label for="docFile">Select Document (PDF, DOCX, TXT) *</label>
-                    <input id="docFile" type="file" accept=".pdf,.docx,.txt" class="input-control" required>
+                    <label for="docFile">Select Document or Dataset (PDF, DOCX, TXT, CSV) *</label>
+                    <input id="docFile" type="file" accept=".pdf,.docx,.txt,.csv" class="input-control" required>
                 </div>
                 <div class="form-group full-width form-actions">
                     <button type="submit" class="btn btn-primary" id="uploadDocBtn">Upload &amp; Index Document</button>

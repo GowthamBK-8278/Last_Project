@@ -4,6 +4,7 @@ from pathlib import Path
 from docx import Document as DocxDocument
 from pypdf import PdfReader
 
+from backend.services.dataset_service import format_csv_for_rag
 from database.db import BASE_DIR
 
 _CHROMA_CLIENTS: dict[str, object] = {}
@@ -63,6 +64,9 @@ def extract_text_from_file(file_path: Path, file_type: str) -> str:
                 if cells:
                     parts.append(" | ".join(cells))
         return "\n".join(parts).strip()
+
+    if ext == "csv":
+        return format_csv_for_rag(file_path)
 
     raise ValueError(f"Unsupported file type: {file_type}")
 

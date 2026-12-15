@@ -227,6 +227,36 @@ def init_db() -> None:
             )
         """)
 
+        # 12. Structured CSV Datasets
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS datasets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                document_id INTEGER NOT NULL UNIQUE,
+                name TEXT NOT NULL,
+                filename TEXT NOT NULL,
+                row_count INTEGER NOT NULL DEFAULT 0,
+                columns_json TEXT NOT NULL,
+                summary_text TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY(document_id)
+                    REFERENCES documents(id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        # 13. Structured Dataset Rows
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS dataset_rows (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                dataset_id INTEGER NOT NULL,
+                row_index INTEGER NOT NULL,
+                row_json TEXT NOT NULL,
+                FOREIGN KEY(dataset_id)
+                    REFERENCES datasets(id)
+                    ON DELETE CASCADE
+            )
+        """)
+
         # Safe additive migrations for pre-existing tables
         _add_column_if_missing(
             connection, "users", "is_active", "INTEGER NOT NULL DEFAULT 1"
@@ -275,6 +305,8 @@ def init_db() -> None:
             "CREATE INDEX IF NOT EXISTS idx_documents_category ON documents(category)",
             "CREATE INDEX IF NOT EXISTS idx_conversations_user ON conversations(user_id)",
             "CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id)",
+            "CREATE INDEX IF NOT EXISTS idx_datasets_document ON datasets(document_id)",
+            "CREATE INDEX IF NOT EXISTS idx_dataset_rows_dataset ON dataset_rows(dataset_id)",
         ]
         for idx_sql in indexes:
             connection.execute(idx_sql)

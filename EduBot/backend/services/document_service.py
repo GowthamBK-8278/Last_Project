@@ -11,9 +11,10 @@ from backend.ai.rag_service import (
     index_document_chunks,
     split_text_into_chunks,
 )
+from backend.services.dataset_service import save_dataset_to_db
 from database.db import BASE_DIR, get_db
 
-ALLOWED_EXTENSIONS = {"pdf", "docx", "txt"}
+ALLOWED_EXTENSIONS = {"pdf", "docx", "txt", "csv"}
 
 DOCUMENT_CATEGORIES = [
     "Admissions",
@@ -71,7 +72,7 @@ def save_and_index_document(file_storage, category: str, title: str | None, uplo
 
     ext = safe_original.rsplit(".", 1)[-1].lower()
     if ext not in ALLOWED_EXTENSIONS:
-        raise DocumentValidationError("Only PDF, DOCX, and TXT files are supported.")
+        raise DocumentValidationError("Only PDF, DOCX, TXT, and CSV files are supported.")
 
     raw_bytes = file_storage.read()
     if not raw_bytes:
@@ -130,6 +131,15 @@ def save_and_index_document(file_storage, category: str, title: str | None, uplo
             ),
         )
         doc_id = cursor.lastrowid
+
+        if ext == "csv":
+            save_dataset_to_db(
+                connection=connection,
+                document_id=doc_id,
+                name=doc_title,
+                filename=safe_original,
+                file_path=file_path,
+            )
 
         index_document_chunks(
             doc_id=doc_id,

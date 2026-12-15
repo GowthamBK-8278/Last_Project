@@ -8,6 +8,7 @@ from google import genai
 from google.genai import types
 
 from backend.ai.rag_service import retrieve_relevant_chunks
+from backend.services.dataset_service import query_datasets_context
 from database.db import BASE_DIR, get_db
 
 logger = logging.getLogger(__name__)
@@ -209,6 +210,7 @@ def answer_student_question(question: str, history: list[dict] | None = None) ->
     )
 
     db_context = fetch_verified_db_context(categories)
+    dataset_context, dataset_sources = query_datasets_context(question)
     rag_chunks = retrieve_relevant_chunks(question, top_k=5, category=doc_category)
     rag_context = _format_rag_context(rag_chunks)
 
@@ -221,16 +223,23 @@ def answer_student_question(question: str, history: list[dict] | None = None) ->
     system_instruction = (
         "You are EduBot, an official AI College Management Assistant.\n"
         "STRICT GROUNDING RULES:\n"
-        "1. Answer ONLY using the Verified College Database Records and Uploaded College Documents provided below.\n"
-        "2. NEVER invent, guess, or extrapolate college fees, exam dates, faculty details, course details, or admission deadlines.\n"
-        "3. Prioritize the Verified College Database Records whenever structured database facts exist.\n"
-        "4. When you use information from Uploaded College Documents, explicitly cite the document filename in brackets, e.g. [Source: filename.pdf].\n"
-        "5. If the requested information is missing from both the database records and uploaded documents, clearly state that the information is not currently available in the college records and suggest contacting the college administration.\n"
+        "1. Answer ONLY using the Verified College Database Records, Structured Datasets, and Uploaded College Documents provided below.\n"
+        "2. NEVER invent, guess, or extrapolate college fees, exam dates, faculty details, course details, dataset metrics, or admission deadlines.\n"
+        "3. Prioritize the Verified College Database Records whenever structured database facts exist, and use the pre-computed Structured Dataset statistics/rows for admission dataset questions.\n"
+        "4. When you use information from Uploaded College Documents or Structured Datasets, explicitly cite the filename in brackets, e.g. [Source: filename.csv].\n"
+        "5. If the requested information is missing from the database records, datasets, and uploaded documents, clearly state that the information is not currently available in the college records and suggest contacting the college administration.\n"
         "6. Format answers clearly with concise headings or bullet points when listing multiple items."
+    )
+
+    dataset_section = (
+        f"=== STRUCTURED COLLEGE DATASETS (SQL & ANALYTICS) ===\n{dataset_context}\n\n"
+        if dataset_context
+        else ""
     )
 
     user_prompt = (
         f"=== VERIFIED COLLEGE DATABASE RECORDS ===\n{db_context}\n\n"
+        f"{dataset_section}"
         f"=== UPLOADED COLLEGE DOCUMENTS (RAG) ===\n{rag_context}\n\n"
         f"=== RECENT CONVERSATION HISTORY ===\n{history_block}\n\n"
         f"=== STUDENT QUESTION ===\n{question}"
@@ -274,6 +283,11 @@ def answer_student_question(question: str, history: list[dict] | None = None) ->
 
     unique_sources: list[dict] = []
     seen_files: set[str] = set()
+    for src in dataset_sources:
+        fname = src["filename"]
+        if fname not in seen_files:
+            seen_files.add(fname)
+            unique_sources.append(src)
     for chunk in rag_chunks:
         fname = chunk["filename"]
         if fname not in seen_files:
