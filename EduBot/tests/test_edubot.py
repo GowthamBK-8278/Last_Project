@@ -516,6 +516,24 @@ def test_rag_document_upload_retrieval_and_deletion(client, tmp_path):
     ds_text_after, _ = query_datasets_context("AI and Data Science")
     assert ds_text_after == ""
 
+    # 3d. JSON document upload + extraction + ChromaDB retrieval
+    json_bytes = (
+        b'{"admission_information": [{"admission_id": "ADM-2026-UG", "helpline": "+91-422-2001100"}]}'
+    )
+    up_json = client.post(
+        "/api/admin/documents",
+        data={
+            "title": "College JSON Info",
+            "category": "General college information",
+            "file": (io.BytesIO(json_bytes), "college_info.json"),
+        },
+        content_type="multipart/form-data",
+        headers={"X-CSRF-Token": admin_csrf},
+    )
+    assert up_json.status_code == 201
+    json_hits = rag_service.retrieve_relevant_chunks("What is the UG admission helpline ADM-2026-UG?", top_k=3)
+    assert any(h["filename"] == "college_info.json" for h in json_hits)
+
     # 4. Invalid/empty upload rejection
     bad_ext = client.post(
         "/api/admin/documents",

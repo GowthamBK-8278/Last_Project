@@ -19,14 +19,14 @@ class AIServiceUnavailableError(RuntimeError):
 
 
 CATEGORY_KEYWORDS = {
-    "college_info": ["college", "address", "location", "contact", "email", "phone", "website", "about"],
-    "departments": ["department", "hod", "head of department", "branch"],
-    "courses": ["course", "program", "degree", "duration", "syllabus", "btech", "bsc", "msc", "mba", "bba", "bca", "mca"],
-    "faculty": ["faculty", "professor", "lecturer", "teacher", "staff", "hod", "qualification", "designation"],
-    "fees": ["fee", "fees", "tuition", "payment", "cost", "scholarship", "amount"],
-    "exams": ["exam", "examination", "timetable", "schedule", "semester", "test", "date"],
-    "events": ["event", "fest", "workshop", "seminar", "hackathon", "activity", "upcoming"],
-    "admissions": ["admission", "apply", "eligibility", "documents", "required", "procedure", "enrollment"],
+    "college_info": ["college", "address", "location", "contact", "email", "phone", "website", "about", "helpline"],
+    "departments": ["department", "dept", "hod", "head of department", "head", "branch", "lab", "labs", "intake", "accreditation", "nba", "naac", "cse", "ece", "aids", "mech"],
+    "courses": ["course", "program", "degree", "duration", "syllabus", "b.e", "b.tech", "m.e", "mba", "intake", "lab", "cse", "ece", "aids", "mech"],
+    "faculty": ["faculty", "professor", "lecturer", "teacher", "staff", "hod", "head", "qualification", "designation", "office", "specialization", "experience"],
+    "fees": ["fee", "fees", "tuition", "development", "hostel", "mess", "bus", "transport", "quota", "management", "counselling", "payment", "cost", "scholarship", "amount"],
+    "exams": ["exam", "examination", "timetable", "schedule", "semester", "test", "date", "hall", "room", "cs3501", "cs3502", "ec3501", "ad3501"],
+    "events": ["event", "fest", "workshop", "symposium", "hackathon", "cultural", "codesprint", "electrofest", "activity", "upcoming", "registration"],
+    "admissions": ["admission", "admissions", "apply", "eligibility", "documents", "required", "procedure", "enrollment", "tnea", "tancet", "ceeta", "gate", "ug", "pg"],
 }
 
 CATEGORY_TO_DOC_CATEGORY = {
@@ -211,7 +211,7 @@ def answer_student_question(question: str, history: list[dict] | None = None) ->
 
     db_context = fetch_verified_db_context(categories)
     dataset_context, dataset_sources = query_datasets_context(question)
-    rag_chunks = retrieve_relevant_chunks(question, top_k=5, category=doc_category)
+    rag_chunks = retrieve_relevant_chunks(question, top_k=6)
     rag_context = _format_rag_context(rag_chunks)
 
     history_lines = []

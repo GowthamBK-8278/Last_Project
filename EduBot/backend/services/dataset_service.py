@@ -208,3 +208,4 @@ def query_datasets_context(question: str, max_matching_rows: int = 20) -> tuple[
         return "\n\n".join(blocks), sources
     finally:
         connection.close()
+

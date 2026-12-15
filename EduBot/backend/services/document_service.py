@@ -14,7 +14,7 @@ from backend.ai.rag_service import (
 from backend.services.dataset_service import save_dataset_to_db
 from database.db import BASE_DIR, get_db
 
-ALLOWED_EXTENSIONS = {"pdf", "docx", "txt", "csv"}
+ALLOWED_EXTENSIONS = {"pdf", "docx", "txt", "csv", "json"}
 
 DOCUMENT_CATEGORIES = [
     "Admissions",
@@ -72,7 +72,7 @@ def save_and_index_document(file_storage, category: str, title: str | None, uplo
 
     ext = safe_original.rsplit(".", 1)[-1].lower()
     if ext not in ALLOWED_EXTENSIONS:
-        raise DocumentValidationError("Only PDF, DOCX, TXT, and CSV files are supported.")
+        raise DocumentValidationError("Only PDF, DOCX, TXT, CSV, and JSON files are supported.")
 
     raw_bytes = file_storage.read()
     if not raw_bytes:

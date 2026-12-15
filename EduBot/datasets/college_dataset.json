@@ -1,0 +1,253 @@
+{
+  "admission_information": [
+    {
+      "admission_id": "ADM-2026-UG",
+      "level": "Undergraduate (B.E. / B.Tech)",
+      "eligibility": "Pass in 10+2 (HSC) with Physics, Chemistry, and Mathematics; minimum 50% aggregate (45% for reserved categories)",
+      "selection_process": "State single-window counselling (TNEA) based on 10+2 cutoff marks and management quota",
+      "application_start_date": "2026-05-05",
+      "application_end_date": "2026-06-15",
+      "required_documents": [
+        "10th and 12th Mark Sheets",
+        "Transfer Certificate (TC)",
+        "Community Certificate",
+        "Aadhaar Card Copy",
+        "Passport-size Photographs (4)"
+      ],
+      "contact_email": "admissions@examplecollege.edu.in",
+      "helpline": "+91-422-2001100"
+    },
+    {
+      "admission_id": "ADM-2026-PG",
+      "level": "Postgraduate (M.E. / MBA)",
+      "eligibility": "Relevant Bachelor's degree with minimum 50% aggregate (45% for reserved categories)",
+      "selection_process": "CEETA-PG / TANCET / GATE score followed by counselling",
+      "application_start_date": "2026-04-10",
+      "application_end_date": "2026-05-30",
+      "required_documents": [
+        "UG Provisional or Degree Certificate",
+        "Consolidated Mark Sheet",
+        "Entrance Exam Scorecard",
+        "Transfer Certificate (TC)",
+        "Community Certificate"
+      ],
+      "contact_email": "pgadmissions@examplecollege.edu.in",
+      "helpline": "+91-422-2001101"
+    }
+  ],
+  "courses_and_departments": [
+    {
+      "dept_code": "CSE",
+      "department_name": "Computer Science and Engineering",
+      "degree": "B.E.",
+      "duration_years": 4,
+      "intake_capacity": 180,
+      "accreditation": "NBA Accredited",
+      "key_labs": [
+        "AI and Machine Learning Lab",
+        "Cloud Computing Lab",
+        "Full-Stack Development Lab"
+      ]
+    },
+    {
+      "dept_code": "ECE",
+      "department_name": "Electronics and Communication Engineering",
+      "degree": "B.E.",
+      "duration_years": 4,
+      "intake_capacity": 120,
+      "accreditation": "NBA Accredited",
+      "key_labs": [
+        "VLSI Design Lab",
+        "Embedded Systems and IoT Lab",
+        "Signal Processing Lab"
+      ]
+    },
+    {
+      "dept_code": "AIDS",
+      "department_name": "Artificial Intelligence and Data Science",
+      "degree": "B.Tech",
+      "duration_years": 4,
+      "intake_capacity": 120,
+      "accreditation": "NAAC A+",
+      "key_labs": [
+        "Deep Learning Lab",
+        "Big Data Analytics Lab"
+      ]
+    },
+    {
+      "dept_code": "MECH",
+      "department_name": "Mechanical Engineering",
+      "degree": "B.E.",
+      "duration_years": 4,
+      "intake_capacity": 60,
+      "accreditation": "NBA Accredited",
+      "key_labs": [
+        "CAD/CAM Lab",
+        "Robotics and Automation Lab",
+        "Thermal Engineering Lab"
+      ]
+    }
+  ],
+  "fee_structure": [
+    {
+      "dept_code": "CSE",
+      "quota": "Government Counselling",
+      "tuition_fee_inr": 55000,
+      "development_fee_inr": 10000,
+      "exam_fee_per_year_inr": 4000,
+      "hostel_and_mess_per_year_inr": 85000,
+      "bus_transport_per_year_inr": 24000,
+      "billing_cycle": "Annual"
+    },
+    {
+      "dept_code": "CSE",
+      "quota": "Management",
+      "tuition_fee_inr": 115000,
+      "development_fee_inr": 15000,
+      "exam_fee_per_year_inr": 4000,
+      "hostel_and_mess_per_year_inr": 85000,
+      "bus_transport_per_year_inr": 24000,
+      "billing_cycle": "Annual"
+    },
+    {
+      "dept_code": "ECE",
+      "quota": "Government Counselling",
+      "tuition_fee_inr": 55000,
+      "development_fee_inr": 10000,
+      "exam_fee_per_year_inr": 4000,
+      "hostel_and_mess_per_year_inr": 85000,
+      "bus_transport_per_year_inr": 24000,
+      "billing_cycle": "Annual"
+    },
+    {
+      "dept_code": "AIDS",
+      "quota": "Government Counselling",
+      "tuition_fee_inr": 55000,
+      "development_fee_inr": 10000,
+      "exam_fee_per_year_inr": 4000,
+      "hostel_and_mess_per_year_inr": 85000,
+      "bus_transport_per_year_inr": 24000,
+      "billing_cycle": "Annual"
+    }
+  ],
+  "exam_timetable": [
+    {
+      "exam_session": "Nov/Dec 2026 End-Semester",
+      "dept_code": "CSE",
+      "semester": 5,
+      "subject_code": "CS3501",
+      "subject_name": "Computer Networks",
+      "date": "2026-12-18",
+      "session_time": "10:00 AM - 01:00 PM",
+      "hall": "Block A - Room 204"
+    },
+    {
+      "exam_session": "Nov/Dec 2026 End-Semester",
+      "dept_code": "CSE",
+      "semester": 5,
+      "subject_code": "CS3502",
+      "subject_name": "Database Management Systems",
+      "date": "2026-12-21",
+      "session_time": "10:00 AM - 01:00 PM",
+      "hall": "Block A - Room 204"
+    },
+    {
+      "exam_session": "Nov/Dec 2026 End-Semester",
+      "dept_code": "ECE",
+      "semester": 5,
+      "subject_code": "EC3501",
+      "subject_name": "Wireless Communication",
+      "date": "2026-12-19",
+      "session_time": "02:00 PM - 05:00 PM",
+      "hall": "Block B - Room 108"
+    },
+    {
+      "exam_session": "Nov/Dec 2026 End-Semester",
+      "dept_code": "AIDS",
+      "semester": 5,
+      "subject_code": "AD3501",
+      "subject_name": "Deep Learning",
+      "date": "2026-12-22",
+      "session_time": "10:00 AM - 01:00 PM",
+      "hall": "Block C - Room 302"
+    }
+  ],
+  "college_events": [
+    {
+      "event_id": "EVT-2027-01",
+      "title": "CodeSprint 24-Hour Hackathon",
+      "category": "Technical",
+      "organizer_dept": "CSE",
+      "date": "2027-01-22",
+      "venue": "Main Innovation Auditorium",
+      "registration_fee_inr": 250,
+      "team_size": "2 to 4 members"
+    },
+    {
+      "event_id": "EVT-2027-02",
+      "title": "ElectroFest National Symposium",
+      "category": "Symposium",
+      "organizer_dept": "ECE",
+      "date": "2027-02-05",
+      "venue": "Seminar Hall 2",
+      "registration_fee_inr": 200,
+      "team_size": "1 to 3 members"
+    },
+    {
+      "event_id": "EVT-2027-03",
+      "title": "Annual Cultural Fest",
+      "category": "Cultural",
+      "organizer_dept": "Student Council",
+      "date": "2027-03-12",
+      "venue": "Open Air Theatre",
+      "registration_fee_inr": 0,
+      "team_size": "Open to all students"
+    }
+  ],
+  "faculty_details": [
+    {
+      "faculty_id": "FAC-CSE-01",
+      "name": "Dr. Kavitha Subramanian",
+      "designation": "Professor and Head",
+      "dept_code": "CSE",
+      "qualification": "Ph.D. (Computer Science)",
+      "experience_years": 16,
+      "specialization": "Distributed Systems and Cloud Security",
+      "email": "kavitha.s@examplecollege.edu.in",
+      "office": "Block A - Room 101"
+    },
+    {
+      "faculty_id": "FAC-CSE-02",
+      "name": "Mr. Arun Prakash",
+      "designation": "Assistant Professor",
+      "dept_code": "CSE",
+      "qualification": "M.E. (CSE)",
+      "experience_years": 7,
+      "specialization": "Database Systems and Web Engineering",
+      "email": "arun.p@examplecollege.edu.in",
+      "office": "Block A - Room 112"
+    },
+    {
+      "faculty_id": "FAC-ECE-01",
+      "name": "Dr. Senthil Kumar",
+      "designation": "Professor and Head",
+      "dept_code": "ECE",
+      "qualification": "Ph.D. (VLSI Design)",
+      "experience_years": 18,
+      "specialization": "Low-Power VLSI and Embedded Systems",
+      "email": "senthil.k@examplecollege.edu.in",
+      "office": "Block B - Room 101"
+    },
+    {
+      "faculty_id": "FAC-AIDS-01",
+      "name": "Dr. Meenakshi Sundaram",
+      "designation": "Associate Professor",
+      "dept_code": "AIDS",
+      "qualification": "Ph.D. (Data Science)",
+      "experience_years": 11,
+      "specialization": "Natural Language Processing and Computer Vision",
+      "email": "meenakshi.s@examplecollege.edu.in",
+      "office": "Block C - Room 201"
+    }
+  ]
+}

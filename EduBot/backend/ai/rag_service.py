@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -68,7 +69,49 @@ def extract_text_from_file(file_path: Path, file_type: str) -> str:
     if ext == "csv":
         return format_csv_for_rag(file_path)
 
+    if ext == "json":
+        return _extract_json_document(file_path)
+
     raise ValueError(f"Unsupported file type: {file_type}")
+
+
+def _format_json_item(value, indent: int = 0) -> list[str]:
+    prefix = "  " * indent
+    lines: list[str] = []
+    if isinstance(value, dict):
+        for k, v in value.items():
+            label = str(k).replace("_", " ").title()
+            if isinstance(v, list):
+                if all(not isinstance(item, (dict, list)) for item in v):
+                    lines.append(f"{prefix}- {label}: {', '.join(str(x) for x in v)}")
+                else:
+                    lines.append(f"{prefix}{label}:")
+                    for item in v:
+                        lines.extend(_format_json_item(item, indent + 1))
+                        lines.append("")
+            elif isinstance(v, dict):
+                lines.append(f"{prefix}{label}:")
+                lines.extend(_format_json_item(v, indent + 1))
+            else:
+                lines.append(f"{prefix}- {label}: {v}")
+    elif isinstance(value, list):
+        for item in value:
+            lines.extend(_format_json_item(item, indent))
+    else:
+        lines.append(f"{prefix}{value}")
+    return lines
+
+
+def _extract_json_document(file_path: Path) -> str:
+    """Convert structured JSON college data into readable grounded text sections."""
+    raw = file_path.read_text(encoding="utf-8", errors="replace").strip()
+    if not raw:
+        return ""
+    data = json.loads(raw)
+    if not data:
+        return ""
+    lines = _format_json_item(data)
+    return "\n".join(line for line in lines if line is not None).strip()
 
 
 def split_text_into_chunks(text: str, chunk_size: int = 800, overlap: int = 150) -> list[str]:

@@ -223,3 +223,4 @@ def seed_all() -> dict:
 if __name__ == "__main__":
     result = seed_all()
     print("EduBot seed & dataset binding complete:", result)
+
